@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+rel="stylesheet">
+<style>
+/* --- Basic Page Styles --- */
+body {
+font-family: 'Roboto', sans-serif;
+background-color: #f0f2f5;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+/* --- Form Container --- */
+.form-container {
+background-color: #ffffff;
+padding: 2.5rem;
+border-radius: 10px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+width: 100%;
+max-width: 450px;
+}
+h1 {
+text-align: center;
+color: #333;
+
+
+margin-bottom: 1.5rem;
+font-weight: 700;
+}
+/* --- Form Group Styling (Label, Input, Error) --- */
+.form-group {
+margin-bottom: 1.25rem;
+position: relative;
+}
+.form-group label {
+display: block;
+margin-bottom: 0.5rem;
+color: #555;
+font-weight: 500;
+}
+.form-group input,
+.form-group textarea {
+width: 100%;
+padding: 10px;
+border: 1px solid #ccc;
+border-radius: 5px;
+font-size: 1rem;
+box-sizing: border-box; /* Important for consistent sizing */
+transition: border-color 0.3s ease;
+}
+.form-group input:focus,
+
+
+.form-group textarea:focus {
+outline: none;
+border-color: #007bff;
+}
+/* --- Error Message Styling --- */
+.error-message {
+color: #dc3545; /* Red for errors */
+font-size: 0.875rem;
+margin-top: 5px;
+display: none; /* Hidden by default */
+}
+/* --- Submit Button --- */
+.submit-btn {
+width: 100%;
+padding: 12px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 5px;
+font-size: 1.1rem;
+font-weight: bold;
+cursor: pointer;
+transition: background-color 0.3s ease;
+}
+.submit-btn:hover {
+
+background-color: #0056b3;
+}
+/* --- Success Message --- */
+.success-message {
+color: #28a745;
+text-align: center;
+font-weight: bold;
+margin-top: 1rem;
+display: none;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h1>Create Account</h1>
+<!-- The novalidate attribute prevents default browser validation -->
+<form id="registrationForm" novalidate>
+<!-- First Name -->
+<div class="form-group">
+<label for="firstName">First Name</label>
+<input type="text" id="firstName" name="firstName" required>
+<div class="error-message" id="firstNameError">First Name must be at least 6 alphabetic
+
+characters.</div>
+</div>
+<!-- Last Name -->
+
+
+<div class="form-group">
+<label for="lastName">Last Name</label>
+<input type="text" id="lastName" name="lastName" required>
+<div class="error-message" id="lastNameError">Last Name cannot be empty.</div>
+</div>
+<!-- Password -->
+<div class="form-group">
+<label for="password">Password</label>
+<input type="password" id="password" name="password" required>
+<div class="error-message" id="passwordError">Password must be at least 6 characters
+
+long.</div>
+</div>
+<!-- E-mail -->
+<div class="form-group">
+<label for="email">E-mail ID</label>
+<input type="email" id="email" name="email" required>
+<div class="error-message" id="emailError">Please enter a valid email address (e.g.,
+
+name@domain.com).</div>
+</div>
+<!-- Mobile Number -->
+<div class="form-group">
+<label for="mobile">Mobile Number</label>
+<input type="tel" id="mobile" name="mobile" required>
+<div class="error-message" id="mobileError">Mobile number must be exactly 10
+
+digits.</div>
+</div>
+
+<!-- Address -->
+<div class="form-group">
+<label for="address">Address</label>
+<textarea id="address" name="address" rows="3" required></textarea>
+<div class="error-message" id="addressError">Address cannot be empty.</div>
+</div>
+<button type="submit" class="submit-btn">Register</button>
+
+<div class="success-message" id="successMessage">Registration Successful!</div>
+</form>
+</div>
+<script>
+// Wait for the DOM to be fully loaded before running the script
+document.addEventListener('DOMContentLoaded', function() {
+// Get form and input elements
+const form = document.getElementById('registrationForm');
+const firstName = document.getElementById('firstName');
+const lastName = document.getElementById('lastName');
+const password = document.getElementById('password');
+const email = document.getElementById('email');
+const mobile = document.getElementById('mobile');
+const address = document.getElementById('address');
+// Get error message elements
+const firstNameError = document.getElementById('firstNameError');
+const lastNameError = document.getElementById('lastNameError');
+
+
+const passwordError = document.getElementById('passwordError');
+const emailError = document.getElementById('emailError');
+const mobileError = document.getElementById('mobileError');
+const addressError = document.getElementById('addressError');
+const successMessage = document.getElementById('successMessage');
+
+// Regular expressions for validation
+const nameRegex = /^[a-zA-Z]+$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const mobileRegex = /^\d{10}$/;
+// --- VALIDATION FUNCTIONS ---
+function validateFirstName() {
+const value = firstName.value.trim();
+if (value.length < 6 || !nameRegex.test(value)) {
+firstNameError.style.display = 'block';
+return false;
+}
+firstNameError.style.display = 'none';
+return true;
+}
+function validateLastName() {
+if (lastName.value.trim() === '') {
+lastNameError.style.display = 'block';
+return false;
+}
+
+lastNameError.style.display = 'none';
+return true;
+}
+function validatePassword() {
+if (password.value.length < 6) {
+passwordError.style.display = 'block';
+return false;
+}
+passwordError.style.display = 'none';
+return true;
+}
+function validateEmail() {
+if (!emailRegex.test(email.value.trim())) {
+emailError.style.display = 'block';
+return false;
+}
+emailError.style.display = 'none';
+return true;
+}
+function validateMobile() {
+if (!mobileRegex.test(mobile.value.trim())) {
+mobileError.style.display = 'block';
+return false;
+}
+mobileError.style.display = 'none';
+
+
+return true;
+}
+function validateAddress() {
+if (address.value.trim() === '') {
+addressError.style.display = 'block';
+return false;
+}
+addressError.style.display = 'none';
+return true;
+}
+// --- EVENT LISTENERS for real-time validation ---
+firstName.addEventListener('input', validateFirstName);
+lastName.addEventListener('input', validateLastName);
+password.addEventListener('input', validatePassword);
+email.addEventListener('input', validateEmail);
+mobile.addEventListener('input', validateMobile);
+address.addEventListener('input', validateAddress);
+// --- FORM SUBMISSION HANDLER ---
+form.addEventListener('submit', function(event) {
+// Prevent the form from submitting by default
+event.preventDefault();
+// Run all validation functions
+const isFirstNameValid = validateFirstName();
+const isLastNameValid = validateLastName();
+const isPasswordValid = validatePassword();
+
+
+const isEmailValid = validateEmail();
+const isMobileValid = validateMobile();
+const isAddressValid = validateAddress();
+// Check if all fields are valid
+if (isFirstNameValid && isLastNameValid && isPasswordValid && isEmailValid &&
+
+isMobileValid && isAddressValid) {
+
+successMessage.style.display = 'block';
+// You can also submit the form data to a server here, for example:
+// form.submit();
+console.log('Form is valid and ready to be submitted.');
+} else {
+successMessage.style.display = 'none';
+console.log('Form has validation errors.');
+}
+});
+});
+</script>
+</body>
+</html>
